@@ -24,7 +24,7 @@ A lightweight multi-room chat app built with **Node.js** and **Socket.IO**. Mess
 | Server | Node.js, Express |
 | Real-time | Socket.IO (WebSockets) |
 | Frontend | HTML, CSS, vanilla JavaScript |
-| Font | IBM Plex Sans Arabic (Google Fonts) |
+| Font | Readex Pro (Google Fonts) |
 
 ## Getting started
 

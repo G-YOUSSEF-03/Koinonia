@@ -3,170 +3,253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دردشة فورية</title>
+<title>هضرة | دردشة فورية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #E9EEF3;
-    --panel: #FFFFFF;
-    --ink: #16222E;
-    --muted: #64748B;
-    --line: #D8E0E8;
-    --brand: #0E5A6B;       /* أزرق مخضرّ على طراز الزليج */
-    --brand-ink: #FFFFFF;
-    --mine: #0E5A6B;
-    --theirs: #F1F4F8;
-    --danger: #B42318;
-    --radius: 14px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0E151C; --panel: #151F29; --ink: #E6EDF3; --muted: #8A9BAD;
-      --line: #25323F; --brand: #2BA3BA; --brand-ink: #06161B;
-      --mine: #17707F; --theirs: #1E2B37; --danger: #F97066;
-    }
+    --red: #E8202B;
+    --red-dark: #BF1520;
+    --red-soft: #FFEBEC;
+    --ink: #141414;
+    --muted: #7B7B80;
+    --soft: #F3F3F4;
+    --line: #E9E9EB;
+    --white: #fff;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
   body {
-    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
-    background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.6;
+    font-family: Tajawal, "Segoe UI", Tahoma, system-ui, sans-serif;
+    font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--white);
   }
   button, input { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   .hidden { display: none !important; }
+  svg { display: block; flex: none; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: #D8D8DB; border-radius: 6px; }
 
-  /* ---------- شاشة الدخول ---------- */
-  #login { min-height: 100%; display: grid; place-items: center; padding: 20px; }
-  .login-card {
-    width: 100%; max-width: 400px; background: var(--panel);
-    border: 1px solid var(--line); border-radius: 20px; padding: 32px 28px;
+  /* ================= الدخول ================= */
+  body.login-mode { background: var(--red); }
+  #login {
+    position: relative; min-height: 100%; overflow: hidden; background: var(--red); color: #fff;
+    display: flex; align-items: center; justify-content: center; padding: 32px 24px;
   }
-  .login-card h1 { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
-  .login-card p { color: var(--muted); margin-bottom: 24px; }
-  .field label { display: block; font-weight: 500; margin-bottom: 6px; }
-  .field input {
-    width: 100%; padding: 12px 14px; border-radius: 10px;
-    border: 1.5px solid var(--line); background: var(--bg);
+  .ring { position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,.28); pointer-events: none; }
+  .r1 { width: 640px; height: 640px; top: -220px; inset-inline-start: -200px; }
+  .r2 { width: 420px; height: 420px; bottom: -140px; inset-inline-end: -120px; background: rgba(255,255,255,.08); border: 0; }
+  .login-inner { position: relative; width: 100%; max-width: 560px; }
+  .tag {
+    display: inline-block; padding: 2px 16px; border: 2px solid #fff; border-radius: 999px;
+    font-weight: 700; font-size: 15px; margin-bottom: 4px;
   }
-  .field input:focus { border-color: var(--brand); outline: none; }
-  .error { color: var(--danger); min-height: 1.6em; margin-top: 8px; font-size: 14px; }
-  .btn {
-    width: 100%; margin-top: 8px; padding: 12px; border: 0; border-radius: 10px;
-    background: var(--brand); color: var(--brand-ink); font-weight: 600;
+  .giant {
+    font-family: Lalezar, Tajawal, sans-serif; font-weight: 400; font-size: clamp(130px, 26vw, 250px);
+    line-height: 1.05; letter-spacing: 0; margin-block: 0 4px;
   }
-  .btn:disabled { opacity: .6; cursor: default; }
+  .lead { font-size: 20px; font-weight: 500; margin-bottom: 30px; opacity: .95; }
+  .name-pill {
+    display: flex; align-items: center; background: #fff; border-radius: 999px; padding: 7px 24px 7px 7px;
+    box-shadow: 0 14px 40px rgba(120,0,10,.35);
+  }
+  .name-pill input { flex: 1; min-width: 0; border: 0; background: none; padding: 10px 6px; font-size: 19px; color: var(--ink); }
+  .name-pill input::placeholder { color: #A5A5AA; }
+  .name-pill input:focus { outline: none; }
+  .name-pill:focus-within { box-shadow: 0 0 0 4px var(--ink), 0 14px 40px rgba(120,0,10,.35); }
+  .go {
+    width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--ink); color: #fff;
+    display: grid; place-items: center; transition: transform .15s;
+  }
+  .go:hover { transform: scale(1.06); }
+  .go:disabled { opacity: .5; }
+  .error { min-height: 1.8em; margin: 12px 8px 0; font-weight: 700; }
 
-  /* ---------- التطبيق ---------- */
-  #app { height: 100%; display: grid; grid-template-columns: 280px 1fr; }
-  aside {
-    background: var(--panel); border-inline-end: 1px solid var(--line);
-    display: flex; flex-direction: column; min-height: 0;
+  /* ================= التطبيق ================= */
+  #app { height: 100%; }
+  .chat {
+    position: relative; height: 100%; max-width: 880px; margin: 0 auto; display: flex; flex-direction: column;
+    background: #fff; border-inline: 1px solid var(--line);
   }
-  .side-head { padding: 20px 20px 12px; font-weight: 700; font-size: 20px; }
-  .side-section { padding: 8px 12px; }
-  .side-title { padding: 6px 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
-  .room-btn {
-    width: 100%; display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 12px; border: 0; border-radius: 10px; background: none; text-align: start;
+  header.top { position: relative; padding: 20px 20px 0; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .logo { font-family: Lalezar, Tajawal, sans-serif; font-size: 38px; line-height: 1.1; color: var(--red); }
+  .logo i { font-style: normal; color: var(--ink); }
+  .who-btn {
+    display: flex; align-items: center; gap: 10px; padding: 4px 6px 4px 14px; border: 1.5px solid var(--line);
+    border-radius: 999px; background: #fff; font-weight: 700; font-size: 15px;
   }
-  .room-btn:hover { background: var(--bg); }
-  .room-btn[aria-current="true"] { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
-  .count { font-size: 13px; opacity: .8; }
-  .online { overflow-y: auto; flex: 1; min-height: 0; }
-  .user { display: flex; align-items: center; gap: 10px; padding: 6px 12px; }
-  .avatar {
-    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-    color: #fff; font-weight: 600; font-size: 14px; flex: none;
+  .who-btn:hover { border-color: var(--ink); }
+  .stack { display: flex; }
+  .stack .av { margin-inline-start: -9px; border: 2px solid #fff; }
+  .stack .av:first-child { margin-inline-start: 0; }
+  .av {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    font-weight: 800; font-size: 14px; line-height: 1;
   }
-  .me-tag { color: var(--muted); font-size: 13px; }
+  .av.s0 { background: var(--ink); color: #fff; }
+  .av.s1 { background: var(--red); color: #fff; }
+  .av.s2 { background: var(--red-soft); color: var(--red); }
+  .who-panel {
+    position: absolute; top: 70px; inset-inline-end: 16px; z-index: 5; width: 250px; max-height: 320px; overflow-y: auto;
+    background: #fff; border: 1.5px solid var(--ink); border-radius: 18px; padding: 8px;
+    box-shadow: 6px 6px 0 var(--red);
+  }
+  .who-panel h4 { padding: 6px 10px 4px; font-size: 13px; color: var(--muted); font-weight: 700; }
+  .u { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 12px; font-weight: 500; }
+  .u .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .u .me { font-size: 12px; font-weight: 700; color: var(--red); background: var(--red-soft); border-radius: 999px; padding: 0 10px; }
 
-  main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
-  header.top {
-    display: flex; align-items: center; gap: 12px; padding: 14px 20px;
-    background: var(--panel); border-bottom: 1px solid var(--line);
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    display: inline-flex; align-items: center; gap: 8px; padding: 4px 18px; border: 1.5px solid var(--line);
+    border-radius: 999px; background: #fff; font-weight: 700; font-size: 15px; white-space: nowrap; transition: border-color .15s, background .15s;
   }
-  header.top h2 { font-size: 18px; font-weight: 600; }
-  header.top small { color: var(--muted); }
-  #menu { display: none; border: 1px solid var(--line); background: none; border-radius: 8px; padding: 6px 10px; }
+  .tab:hover { border-color: var(--ink); }
+  .tab[aria-current="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+  .tab .n { font-size: 12px; background: var(--soft); color: var(--ink); border-radius: 999px; min-width: 22px; text-align: center; padding: 0 6px; }
+  .tab[aria-current="true"] .n { background: #fff; color: var(--red); }
 
-  #messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-  .msg { max-width: min(520px, 82%); display: flex; gap: 10px; align-items: flex-end; }
-  .msg.mine { align-self: flex-start; flex-direction: row-reverse; } /* في RTL: بداية = اليمين */
-  .bubble { padding: 8px 14px; border-radius: var(--radius); background: var(--theirs); overflow-wrap: anywhere; }
-  .msg.mine .bubble { background: var(--mine); color: #fff; }
-  .meta { font-size: 12px; color: var(--muted); margin-bottom: 2px; display: flex; gap: 8px; }
-  .msg.mine .meta { color: rgba(255,255,255,.75); }
-  .meta b { font-weight: 600; }
-  .system { align-self: center; color: var(--muted); font-size: 13px; padding: 2px 12px; }
+  .stage { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #messages { flex: 1; overflow-y: auto; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; gap: 10px; align-items: flex-end; max-width: min(540px, 84%); animation: rise .2s ease-out; }
+  .row.mine { align-self: flex-start; }
+  .row.other { align-self: flex-end; flex-direction: row-reverse; }
+  .row.grouped { margin-top: -8px; }
+  .spacer { width: 32px; flex: none; }
+  .bubble { padding: 8px 16px 5px; border-radius: 22px; overflow-wrap: anywhere; min-width: 0; }
+  .row.mine .bubble { background: var(--red); color: #fff; border-end-start-radius: 6px; }
+  .row.other .bubble { background: var(--soft); border-end-end-radius: 6px; }
+  .who { font-size: 13px; font-weight: 800; line-height: 1.5; }
+  .txt { white-space: pre-wrap; font-size: 17px; }
+  .time { display: block; font-size: 11px; opacity: .6; text-align: end; line-height: 1.3; margin-top: 1px; }
+  .system { align-self: center; color: var(--muted); font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+  .system::before, .system::after { content: ""; width: 18px; height: 1.5px; background: var(--line); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-  #typing { height: 24px; padding: 0 22px; color: var(--muted); font-size: 14px; }
-  #notice { padding: 0 22px; color: var(--danger); font-size: 14px; min-height: 0; }
-
-  form.compose { display: flex; gap: 10px; padding: 12px 16px 16px; background: var(--bg); }
-  form.compose input {
-    flex: 1; padding: 12px 16px; border-radius: 999px;
-    border: 1.5px solid var(--line); background: var(--panel);
+  #empty { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; pointer-events: none; }
+  .is-empty #empty { display: flex; }
+  .is-empty #messages { visibility: hidden; }
+  .blob {
+    width: 118px; height: 118px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center;
+    border-end-start-radius: 14px; transform: rotate(-6deg); animation: bob 4s ease-in-out infinite;
   }
-  form.compose input:focus { border-color: var(--brand); outline: none; }
-  form.compose button {
-    border: 0; border-radius: 999px; padding: 0 22px;
-    background: var(--brand); color: var(--brand-ink); font-weight: 600;
-  }
+  @keyframes bob { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-8px); } }
+  #empty h2 { font-family: Lalezar, Tajawal, sans-serif; font-weight: 400; font-size: 38px; line-height: 1.2; margin-top: 10px; }
+  #empty h2 em { font-style: normal; color: var(--red); }
+  #empty p { color: var(--muted); }
 
-  @media (max-width: 760px) {
-    #app { grid-template-columns: 1fr; }
-    aside {
-      position: fixed; inset-block: 0; inset-inline-start: 0; width: 280px; z-index: 5;
-      transform: translateX(100%); transition: transform .2s;
-    }
-    aside.open { transform: none; box-shadow: 0 0 40px rgba(0,0,0,.3); }
-    #menu { display: block; }
-    .msg { max-width: 92%; }
+  #notice { padding: 0 24px; color: var(--red); font-weight: 700; font-size: 14px; }
+  #typing { min-height: 30px; padding: 0 24px 2px; color: var(--muted); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .dots { display: inline-flex; gap: 4px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); animation: blink 1.1s infinite; }
+  .dots i:nth-child(2) { animation-delay: .18s; } .dots i:nth-child(3) { animation-delay: .36s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+
+  .chips { display: none; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 0 20px 12px; }
+  .is-empty .chips { display: flex; }
+  .chip { padding: 4px 16px; border: 1.5px solid var(--red); border-radius: 999px; background: #fff; color: var(--red); font-weight: 700; font-size: 15px; transition: background .15s, color .15s; }
+  .chip:hover { background: var(--red); color: #fff; }
+
+  .composer { position: relative; padding: 4px 18px 18px; }
+  form.panel {
+    display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 6px; border-radius: 999px;
+    background: var(--soft); border: 2px solid transparent; transition: border-color .15s, background .15s;
   }
-  @media (prefers-reduced-motion: reduce) { aside { transition: none; } }
+  form.panel:focus-within { background: #fff; border-color: var(--ink); }
+  form.panel input { flex: 1; min-width: 0; border: 0; background: none; padding: 9px 12px; font-size: 17px; }
+  form.panel input:focus { outline: none; }
+  form.panel input::placeholder { color: #9A9AA0; }
+  .emoji-btn { border: 0; background: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); }
+  .emoji-btn:hover { color: var(--red); background: var(--red-soft); }
+  .send {
+    width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--red); color: #fff;
+    display: grid; place-items: center; transition: transform .12s, background .12s;
+  }
+  .send:hover { background: var(--red-dark); }
+  .send:active { transform: scale(.9); }
+  .emoji-panel {
+    position: absolute; inset-inline-start: 18px; bottom: calc(100% - 8px); display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; padding: 8px;
+    background: #fff; border: 1.5px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--red); z-index: 4;
+  }
+  .emoji-panel button { border: 0; background: none; font-size: 22px; width: 38px; height: 38px; border-radius: 10px; }
+  .emoji-panel button:hover { background: var(--soft); }
+
+  @media (max-width: 700px) {
+    .chat { border-inline: 0; }
+    header.top { padding: 16px 14px 0; }
+    #messages { padding: 14px; }
+    .row { max-width: 92%; }
+    .composer { padding: 4px 12px 14px; }
+    .emoji-panel { grid-template-columns: repeat(6, 1fr); inset-inline-start: 12px; }
+    #empty h2 { font-size: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
-<body>
+<body class="login-mode">
 
 <section id="login">
-  <form class="login-card" id="loginForm">
-    <h1>دردشة فورية</h1>
-    <p>اختر اسمًا وابدأ المحادثة مع المتصلين الآن.</p>
-    <div class="field">
-      <label for="nameInput">اسمك</label>
-      <input id="nameInput" maxlength="20" autocomplete="nickname" required autofocus>
-    </div>
+  <div class="ring r1"></div><div class="ring r2"></div>
+  <div class="login-inner">
+    <span class="tag">دردشة فورية</span>
+    <h1 class="giant">هضرة</h1>
+    <p class="lead">اكتب اسمك وادخل، الجميع في انتظارك.</p>
+    <form class="name-pill" id="loginForm">
+      <input id="nameInput" maxlength="20" placeholder="ما اسمك؟" autocomplete="nickname" aria-label="اسمك" required autofocus>
+      <button class="go" id="loginBtn" type="submit" aria-label="دخول">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+    </form>
     <div class="error" id="loginError" role="alert"></div>
-    <button class="btn" id="loginBtn" type="submit">دخول</button>
-  </form>
+  </div>
 </section>
 
 <div id="app" class="hidden">
-  <aside id="sidebar">
-    <div class="side-head">الغرف</div>
-    <div class="side-section" id="roomList"></div>
-    <div class="side-section"><div class="side-title" id="onlineTitle">المتصلون</div></div>
-    <div class="online" id="onlineList"></div>
-  </aside>
-
-  <main>
+  <div class="chat is-empty" id="chat">
     <header class="top">
-      <button id="menu" aria-label="فتح قائمة الغرف">☰</button>
-      <h2 id="roomTitle"></h2>
-      <small id="roomMeta"></small>
+      <div class="bar">
+        <div class="logo">هضرة<i>.</i></div>
+        <button class="who-btn" id="whoBtn" aria-label="عرض المتصلين">
+          <span class="stack" id="stack"></span>
+          <span id="onlineCount"></span>
+        </button>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="الغرف"></nav>
+      <div class="who-panel hidden" id="whoPanel"></div>
     </header>
-    <div id="messages" aria-live="polite"></div>
+
+    <div class="stage">
+      <div id="messages" aria-live="polite"></div>
+      <div id="empty">
+        <div class="blob" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h3"/></svg>
+        </div>
+        <h2>الغرفة هادئة... <em>ابدأ الهضرة!</em></h2>
+        <p>كن أول من يكتب هنا.</p>
+      </div>
+    </div>
+
     <div id="notice" role="alert"></div>
     <div id="typing"></div>
-    <form class="compose" id="composeForm">
-      <input id="msgInput" maxlength="500" placeholder="اكتب رسالتك..." autocomplete="off" aria-label="الرسالة">
-      <button type="submit">إرسال</button>
-    </form>
-  </main>
+    <div class="chips" id="chips"></div>
+
+    <div class="composer">
+      <div class="emoji-panel hidden" id="emojiPanel"></div>
+      <form class="panel" id="composeForm">
+        <button class="emoji-btn" type="button" id="emojiBtn" aria-label="رموز تعبيرية">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>
+        </button>
+        <input id="msgInput" maxlength="500" placeholder="اكتب رسالتك..." autocomplete="off" aria-label="الرسالة">
+        <button class="send" type="submit" aria-label="إرسال">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
 </div>
 
 <script src="/socket.io/socket.io.js"></script>
@@ -174,19 +257,19 @@
 const socket = io();
 const $ = (id) => document.getElementById(id);
 
-let me = "", currentRoom = "", rooms = [], counts = {};
+let me = "", currentRoom = "", rooms = [], counts = {}, onlineList = [];
+let last = null;
 const typers = new Set();
 
 /* ---------- أدوات ---------- */
 const timeFmt = new Intl.DateTimeFormat("ar-u-nu-latn", { hour: "2-digit", minute: "2-digit" });
-const hue = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
-const color = (s) => `hsl(${hue(s)} 45% 38%)`;
+const hash = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 997; return h; };
 
 function avatar(name) {
   const el = document.createElement("div");
-  el.className = "avatar";
-  el.style.background = color(name);
+  el.className = "av s" + (hash(name) % 3);
   el.textContent = [...name][0].toUpperCase();
+  el.title = name;
   return el;
 }
 
@@ -196,8 +279,9 @@ $("loginForm").addEventListener("submit", (e) => {
   $("loginBtn").disabled = true;
   socket.emit("join", { name: $("nameInput").value }, (res) => {
     $("loginBtn").disabled = false;
-    if (!res.ok) { $("loginError").textContent = res.error; return; }
+    if (!res.ok) { $("loginError").textContent = "⚠ " + res.error; return; }
     me = res.name; rooms = res.rooms; counts = res.counts;
+    document.body.classList.remove("login-mode");
     $("login").classList.add("hidden");
     $("app").classList.remove("hidden");
     enterRoom(res.room, res.history, res.users);
@@ -207,55 +291,60 @@ $("loginForm").addEventListener("submit", (e) => {
 
 /* ---------- الغرف ---------- */
 function renderRooms() {
-  const box = $("roomList");
+  const box = $("tabs");
   box.replaceChildren();
   rooms.forEach((r) => {
     const b = document.createElement("button");
-    b.className = "room-btn";
+    b.className = "tab";
     b.setAttribute("aria-current", r.id === currentRoom);
-    const n = document.createElement("span"); n.textContent = "# " + r.name;
-    const c = document.createElement("span"); c.className = "count"; c.textContent = counts[r.id] || 0;
-    b.append(n, c);
+    b.append(r.name);
+    if (counts[r.id]) { const n = document.createElement("span"); n.className = "n"; n.textContent = counts[r.id]; b.appendChild(n); }
     b.onclick = () => {
-      $("sidebar").classList.remove("open");
       if (r.id === currentRoom) return;
-      socket.emit("switchRoom", r.id, (res) => {
-        if (res.ok) enterRoom(res.room, res.history, res.users);
-      });
+      socket.emit("switchRoom", r.id, (res) => { if (res.ok) enterRoom(res.room, res.history, res.users); });
     };
     box.appendChild(b);
   });
 }
 
 function enterRoom(id, history, users) {
-  currentRoom = id;
+  currentRoom = id; last = null;
   typers.clear(); renderTyping();
-  $("roomTitle").textContent = "# " + rooms.find((r) => r.id === id).name;
   $("messages").replaceChildren();
   history.forEach((m) => addMessage(m, false));
   scrollDown(true);
   renderUsers(users);
   renderRooms();
+  updateEmpty();
+  $("whoPanel").classList.add("hidden");
 }
 
 function renderUsers(list) {
-  $("roomMeta").textContent = `${list.length} متصل`;
-  $("onlineTitle").textContent = `المتصلون (${list.length})`;
-  const box = $("onlineList");
-  box.replaceChildren();
+  onlineList = list;
+  $("onlineCount").textContent = `${list.length} متصل`;
+  const st = $("stack"); st.replaceChildren();
+  list.slice(0, 4).forEach((n) => st.appendChild(avatar(n)));
+  const p = $("whoPanel"); p.replaceChildren();
+  const h = document.createElement("h4"); h.textContent = `المتصلون في هذه الغرفة (${list.length})`;
+  p.appendChild(h);
   list.forEach((n) => {
-    const row = document.createElement("div"); row.className = "user";
-    const name = document.createElement("span"); name.textContent = n;
-    row.append(avatar(n), name);
-    if (n === me) { const t = document.createElement("span"); t.className = "me-tag"; t.textContent = "(أنت)"; row.append(t); }
-    box.appendChild(row);
+    const row = document.createElement("div"); row.className = "u";
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = n;
+    row.append(avatar(n), nm);
+    if (n === me) { const t = document.createElement("span"); t.className = "me"; t.textContent = "أنت"; row.append(t); }
+    p.appendChild(row);
   });
+}
+$("whoBtn").onclick = (e) => { e.stopPropagation(); $("whoPanel").classList.toggle("hidden"); };
+
+function updateEmpty() {
+  $("chat").classList.toggle("is-empty", !$("messages").querySelector(".row"));
 }
 
 /* ---------- الرسائل ---------- */
 function nearBottom() {
   const m = $("messages");
-  return m.scrollHeight - m.scrollTop - m.clientHeight < 120;
+  return m.scrollHeight - m.scrollTop - m.clientHeight < 140;
 }
 function scrollDown(force) {
   const m = $("messages");
@@ -266,23 +355,32 @@ function addMessage(m, stick = true) {
   const wasNear = nearBottom();
   const box = $("messages");
   if (m.type === "system") {
+    last = null;
     const el = document.createElement("div");
     el.className = "system"; el.textContent = m.text;
     box.appendChild(el);
   } else {
     const mine = m.name === me;
-    const wrap = document.createElement("div");
-    wrap.className = "msg" + (mine ? " mine" : "");
+    const grouped = last && last.name === m.name && m.time - last.time < 120000;
+    last = { name: m.name, time: m.time };
+
+    const row = document.createElement("div");
+    row.className = "row " + (mine ? "mine" : "other") + (grouped ? " grouped" : "");
+
     const bubble = document.createElement("div"); bubble.className = "bubble";
-    const meta = document.createElement("div"); meta.className = "meta";
-    const nm = document.createElement("b"); nm.textContent = mine ? "أنت" : m.name;
-    if (!mine) nm.style.color = color(m.name);
-    const tm = document.createElement("span"); tm.textContent = timeFmt.format(m.time);
-    meta.append(nm, tm);
-    const body = document.createElement("div"); body.textContent = m.text;
-    bubble.append(meta, body);
-    wrap.append(avatar(m.name), bubble);
-    box.appendChild(wrap);
+    if (!mine && !grouped) {
+      const who = document.createElement("div"); who.className = "who"; who.textContent = m.name;
+      bubble.appendChild(who);
+    }
+    const body = document.createElement("div"); body.className = "txt"; body.textContent = m.text;
+    const tm = document.createElement("span"); tm.className = "time"; tm.textContent = timeFmt.format(m.time);
+    bubble.append(body, tm);
+
+    if (mine) row.append(bubble);
+    else if (grouped) { const sp = document.createElement("div"); sp.className = "spacer"; row.append(sp, bubble); }
+    else row.append(avatar(m.name), bubble);
+    box.appendChild(row);
+    updateEmpty();
     if (mine) return scrollDown(true);
   }
   if (stick && wasNear) scrollDown(true);
@@ -297,13 +395,40 @@ socket.on("notice", (t) => {
 });
 
 /* ---------- الإرسال ---------- */
-$("composeForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const v = $("msgInput").value.trim();
+function send(text) {
+  const v = text.trim();
   if (!v) return;
   socket.emit("message", v);
   $("msgInput").value = "";
+  $("emojiPanel").classList.add("hidden");
   stopTyping();
+}
+$("composeForm").addEventListener("submit", (e) => { e.preventDefault(); send($("msgInput").value); });
+
+/* ---------- اقتراحات سريعة ---------- */
+[
+  ["👋 مرحبًا بالجميع", "مرحبًا بالجميع! 👋"],
+  ["💡 سؤال للنقاش", "ما هو أفضل شيء تعلمتموه هذا الأسبوع؟"],
+  ["🎬 فيلم تنصحون به؟", "هل من فيلم أو مسلسل تنصحون به؟"],
+].forEach(([label, text]) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = label;
+  b.onclick = () => send(text);
+  $("chips").appendChild(b);
+});
+
+/* ---------- الرموز التعبيرية ---------- */
+const EMOJIS = ["😀","😂","🥹","😍","😎","🤔","😢","😡","👍","👏","🙏","🔥","❤️","🎉","✨","💯","🤝","😴","🤩","🙌","👋","💪","🌹","☕"];
+EMOJIS.forEach((e) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = e; b.setAttribute("aria-label", e);
+  b.onclick = () => { const i = $("msgInput"); i.value += e; i.focus(); };
+  $("emojiPanel").appendChild(b);
+});
+$("emojiBtn").onclick = (e) => { e.stopPropagation(); $("emojiPanel").classList.toggle("hidden"); };
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".emoji-panel")) $("emojiPanel").classList.add("hidden");
+  if (!e.target.closest(".who-panel")) $("whoPanel").classList.add("hidden");
 });
 
 /* ---------- مؤشر الكتابة ---------- */
@@ -320,19 +445,22 @@ $("msgInput").addEventListener("input", () => {
 
 function renderTyping() {
   const list = [...typers];
-  $("typing").textContent =
-    list.length === 0 ? "" :
-    list.length === 1 ? `${list[0]} يكتب الآن...` :
-    list.length === 2 ? `${list[0]} و${list[1]} يكتبان الآن...` :
-    "عدة أشخاص يكتبون الآن...";
+  const box = $("typing");
+  box.replaceChildren();
+  if (!list.length) return;
+  const text =
+    list.length === 1 ? `${list[0]} يكتب` :
+    list.length === 2 ? `${list[0]} و${list[1]} يكتبان` :
+    "عدة أشخاص يكتبون";
+  const d = document.createElement("span"); d.className = "dots";
+  d.innerHTML = "<i></i><i></i><i></i>";
+  const t = document.createElement("span"); t.textContent = text;
+  box.append(d, t);
 }
 socket.on("typing", ({ name, isTyping }) => {
   isTyping ? typers.add(name) : typers.delete(name);
   renderTyping();
 });
-
-/* ---------- القائمة الجانبية على الجوال ---------- */
-$("menu").onclick = () => $("sidebar").classList.toggle("open");
 
 /* ---------- انقطاع الاتصال ---------- */
 socket.on("disconnect", () => {
